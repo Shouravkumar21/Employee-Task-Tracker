@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
+import { API_BASE_URL } from '../config';
 
 const EmployeeDashboard = ({ onNavigate }) => {
   const { user, token, logout } = useAuth();
@@ -17,7 +18,7 @@ const EmployeeDashboard = ({ onNavigate }) => {
     setLoading(true);
     setErrorMsg('');
     try {
-      const response = await fetch(`http://localhost:5000/users/${user.id}/tasks`, {
+      const response = await fetch(`${API_BASE_URL}/users/${user.id}/tasks`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       const data = await response.json();
@@ -42,7 +43,7 @@ const EmployeeDashboard = ({ onNavigate }) => {
     setSuccessMsg('');
 
     try {
-      const response = await fetch(`http://localhost:5000/tasks/${taskId}`, {
+      const response = await fetch(`${API_BASE_URL}/tasks/${taskId}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',

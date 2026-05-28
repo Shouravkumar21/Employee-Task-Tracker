@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
+import { API_BASE_URL } from '../config';
 
 const AdminDashboard = ({ onNavigate }) => {
   const { token, logout, user } = useAuth();
@@ -30,14 +31,14 @@ const AdminDashboard = ({ onNavigate }) => {
     setLoading(true);
     setErrorMsg('');
     try {
-      const empRes = await fetch('http://localhost:5000/users', {
+      const empRes = await fetch(`${API_BASE_URL}/users`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       const empData = await empRes.json();
       if (!empRes.ok) throw new Error(empData.message || 'Failed to fetch employees.');
       setEmployees(empData);
 
-      let tasksUrl = 'http://localhost:5000/tasks';
+      let tasksUrl = `${API_BASE_URL}/tasks`;
       const urlParams = [];
       if (statusFilter !== 'all') {
         urlParams.push(`status=${statusFilter}`);
@@ -71,7 +72,7 @@ const AdminDashboard = ({ onNavigate }) => {
     setSuccessMsg('');
 
     try {
-      const response = await fetch('http://localhost:5000/tasks', {
+      const response = await fetch(`${API_BASE_URL}/tasks`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -117,7 +118,7 @@ const AdminDashboard = ({ onNavigate }) => {
     setSuccessMsg('');
 
     try {
-      const response = await fetch(`http://localhost:5000/tasks/${selectedTask.id}`, {
+      const response = await fetch(`${API_BASE_URL}/tasks/${selectedTask.id}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
