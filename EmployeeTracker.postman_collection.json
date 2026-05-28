@@ -24,12 +24,10 @@
 							"raw": "{\n    \"name\": \"Siddharth Sen\",\n    \"email\": \"siddharth@tracker.com\",\n    \"password\": \"employee123\",\n    \"role\": \"employee\"\n}"
 						},
 						"url": {
-							"raw": "http://localhost:5000/auth/register",
-							"protocol": "http",
+							"raw": "{{baseUrl}}/auth/register",
 							"host": [
-								"localhost"
+								"{{baseUrl}}"
 							],
-							"port": "5000",
 							"path": [
 								"auth",
 								"register"
@@ -53,12 +51,10 @@
 							"raw": "{\n    \"name\": \"Operations Director\",\n    \"email\": \"ops@tracker.com\",\n    \"password\": \"admin123\",\n    \"role\": \"admin\"\n}"
 						},
 						"url": {
-							"raw": "http://localhost:5000/auth/register",
-							"protocol": "http",
+							"raw": "{{baseUrl}}/auth/register",
 							"host": [
-								"localhost"
+								"{{baseUrl}}"
 							],
-							"port": "5000",
 							"path": [
 								"auth",
 								"register"
@@ -96,12 +92,10 @@
 							"raw": "{\n    \"email\": \"admin@tracker.com\",\n    \"password\": \"admin123\"\n}"
 						},
 						"url": {
-							"raw": "http://localhost:5000/auth/login",
-							"protocol": "http",
+							"raw": "{{baseUrl}}/auth/login",
 							"host": [
-								"localhost"
+								"{{baseUrl}}"
 							],
-							"port": "5000",
 							"path": [
 								"auth",
 								"login"
@@ -126,12 +120,10 @@
 							}
 						],
 						"url": {
-							"raw": "http://localhost:5000/users",
-							"protocol": "http",
+							"raw": "{{baseUrl}}/users",
 							"host": [
-								"localhost"
+								"{{baseUrl}}"
 							],
-							"port": "5000",
 							"path": [
 								"users"
 							]
@@ -163,12 +155,10 @@
 							"raw": "{\n    \"title\": \"Implement JWT Token Verification\",\n    \"description\": \"Write authMiddleware, verify roles, and ensure token parses correctly from Bearer string headers.\",\n    \"assigned_to\": 2,\n    \"due_date\": \"2026-06-15\"\n}"
 						},
 						"url": {
-							"raw": "http://localhost:5000/tasks",
-							"protocol": "http",
+							"raw": "{{baseUrl}}/tasks",
 							"host": [
-								"localhost"
+								"{{baseUrl}}"
 							],
-							"port": "5000",
 							"path": [
 								"tasks"
 							]
@@ -187,12 +177,10 @@
 							}
 						],
 						"url": {
-							"raw": "http://localhost:5000/tasks",
-							"protocol": "http",
+							"raw": "{{baseUrl}}/tasks",
 							"host": [
-								"localhost"
+								"{{baseUrl}}"
 							],
-							"port": "5000",
 							"path": [
 								"tasks"
 							]
@@ -211,12 +199,10 @@
 							}
 						],
 						"url": {
-							"raw": "http://localhost:5000/tasks/1",
-							"protocol": "http",
+							"raw": "{{baseUrl}}/tasks/1",
 							"host": [
-								"localhost"
+								"{{baseUrl}}"
 							],
-							"port": "5000",
 							"path": [
 								"tasks",
 								"1"
@@ -244,12 +230,10 @@
 							"raw": "{\n    \"title\": \"Setup React Front-end Scaffold (Updated)\",\n    \"description\": \"Clean up vite default packages, establish contextual authentication providers, and configure grid layouts.\",\n    \"assigned_to\": 2,\n    \"due_date\": \"2026-06-03\",\n    \"status\": \"in_progress\"\n}"
 						},
 						"url": {
-							"raw": "http://localhost:5000/tasks/1",
-							"protocol": "http",
+							"raw": "{{baseUrl}}/tasks/1",
 							"host": [
-								"localhost"
+								"{{baseUrl}}"
 							],
-							"port": "5000",
 							"path": [
 								"tasks",
 								"1"
@@ -277,12 +261,10 @@
 							"raw": "{\n    \"status\": \"completed\"\n}"
 						},
 						"url": {
-							"raw": "http://localhost:5000/tasks/1",
-							"protocol": "http",
+							"raw": "{{baseUrl}}/tasks/1",
 							"host": [
-								"localhost"
+								"{{baseUrl}}"
 							],
-							"port": "5000",
 							"path": [
 								"tasks",
 								"1"
@@ -302,12 +284,10 @@
 							}
 						],
 						"url": {
-							"raw": "http://localhost:5000/users/2/tasks",
-							"protocol": "http",
+							"raw": "{{baseUrl}}/users/2/tasks",
 							"host": [
-								"localhost"
+								"{{baseUrl}}"
 							],
-							"port": "5000",
 							"path": [
 								"users",
 								"2",
@@ -320,24 +300,11 @@
 			]
 		}
 	],
-	"event": [
+	"variable": [
 		{
-			"listen": "prerequest",
-			"script": {
-				"type": "text/javascript",
-				"exec": [
-					""
-				]
-			}
-		},
-		{
-			"listen": "test",
-			"script": {
-				"type": "text/javascript",
-				"exec": [
-					""
-				]
-			}
+			"key": "baseUrl",
+			"value": "https://employee-task-tracker-45sh.onrender.com",
+			"type": "string"
 		}
 	]
 }
